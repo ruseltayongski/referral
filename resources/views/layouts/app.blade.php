@@ -610,13 +610,13 @@
             <div class="header" style="background-color:#59ab91;padding:15px;">
                 <div class="container">
                         @if($user->level == 'opcen')
-                        <img src="{{ asset('resources/img/banner_711healthline2023v1.png?v=1') }}" class="img-responsive" />
+                        <img src="{{ asset('resources/img/banner_711healthline2023v1.png?v=1') }}" class="img-responsive" width="1069" height="104" fetchpriority="high" alt="711 Healthline banner" />
                     @elseif($user->level == 'bed_tracker')
-                        <img src="{{ asset('resources/img/bed_banner.png?v=1') }}" class="img-responsive" />
+                        <img src="{{ asset('resources/img/bed_banner.png?v=1') }}" class="img-responsive" width="734" height="104" fetchpriority="high" alt="Bed tracker banner" />
                     @elseif($user->level == 'vaccine')
-                        <img src="{{ asset('resources/img/updated_vaccine_logo.png?v=1') }}" class="img-responsive" />
+                        <img src="{{ asset('resources/img/updated_vaccine_logo.png?v=1') }}" class="img-responsive" width="734" height="104" fetchpriority="high" alt="Vaccine banner" />
                     @else
-                        <img src="{{ asset('resources/img/banner_referral2023v1-01.png?v=1') }}" class="img-responsive" />
+                        <img src="{{ asset('resources/img/banner_referral2023v1-01.png?v=1') }}" class="img-responsive" width="1069" height="104" fetchpriority="high" alt="Referral banner" />
                     @endif
                 </div>
             </div>
