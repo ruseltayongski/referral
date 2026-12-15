@@ -28,7 +28,10 @@ return [
     'sparkpost' => [
         'secret' => env('SPARKPOST_SECRET'),
     ],
-
+    // OLD REFERRAL API AUTHORIZATION
+    'referral_api' => [
+        'key' => env('REFERRAL_API_KEY'),
+    ],
     'stripe' => [
         'model' => App\User::class,
         'key' => env('STRIPE_KEY'),

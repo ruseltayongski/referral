@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Feedback;
 use App\User;
 use App\Events\SocketReco;
+use Illuminate\Support\Facades\DB; 
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
@@ -46,6 +47,102 @@ class FeedbackController extends Controller
                 }
                 return $row;
             });
+    }
+
+    private function authorizeApi(Request $request)
+    {
+        $key = $request->header('X-API-KEY');
+
+        return $key &&
+            hash_equals(config('services.referral_api.key'), $key);
+    }
+
+    // Get feedback attachment records
+    public function fileindex(Request $request)
+    {
+        if (!$this->authorizeApi($request)) {
+            return response()->json([
+                'message' => 'Unauthorized'
+            ], 401);
+        }
+
+        $records = DB::table('feedback')
+            ->select('id', 'filename')
+            ->whereNotNull('filename')
+            ->where('filename', '<>', '')
+            ->orderBy('id')
+            ->paginate(200);
+
+        return response()->json($records);
+    }
+
+    // Download one attachment
+    public function filedownload(Request $request, $id, $index)
+    {
+        if (!$this->authorizeApi($request)) {
+            return response()->json([
+                'message' => 'Unauthorized'
+            ], 401);
+        }
+
+        $feedback = DB::table('feedback')
+            ->where('id', $id)
+            ->first();
+
+        if (!$feedback || empty($feedback->filename)) {
+            return response()->json([
+                'message' => 'Feedback attachment not found'
+            ], 404);
+        }
+
+        // Separate multiple attachments
+        $files = array_values(array_filter(
+            array_map('trim', explode('|', $feedback->filename))
+        ));
+
+        if (!isset($files[$index])) {
+            return response()->json([
+                'message' => 'Attachment index not found'
+            ], 404);
+        }
+
+        $path = $files[$index];
+
+        // Normalize attachment path
+        $path = ltrim($path, '/');
+
+        // Remove public/storage/ or storage/
+        if (strpos($path, 'public/storage/') === 0) {
+            $path = substr($path, strlen('public/storage/'));
+        } elseif (strpos($path, 'storage/') === 0) {
+            $path = substr($path, strlen('storage/'));
+        }
+
+        // Allow only RecoChat attachment files
+        if (
+            strpos($path, 'RecoChat/') !== 0 ||
+            strpos($path, '..') !== false ||
+            strpos($path, '\\') !== false
+        ) {
+            return response()->json([
+                'message' => 'Invalid attachment path',
+                'path' => $path
+            ], 400);
+        }
+
+        $disk = Storage::disk('public');
+
+        if (!$disk->exists($path)) {
+            return response()->json([
+                'message' => 'Physical attachment file not found',
+                'path' => $path
+            ], 404);
+        }
+
+        return response()->download(
+            $disk->path($path),
+            basename($path)
+        );
     }
 
     public function guestVueFeedback(Request $request, $code)

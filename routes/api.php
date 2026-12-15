@@ -43,6 +43,10 @@ Route::get('/video/normal/newform/{id}', 'TelemedicineApiCtrl@normalFormTelemedA
 Route::get('/public/video/form-data/{id}', 'doctor\NewFormCtrl@publicTelemedFormData');
 Route::get('/reco/activity/{code}', 'TelemedicineApiCtrl@getRecoActivity');
 Route::get('/tracking/{code}/{user_id}', 'FeedbackCtrl@GetTrackingApi');
+// get this endpoint for the reco messages in new referral13
+Route::get('/reco/attachments','FeedbackController@fileindex');
+Route::get('/reco/attachment/{id}/{index}','FeedbackController@filedownload');
+
 Route::middleware('signed')->group(function () {
     Route::get('/reco/{code}/messages', [FeedbackController::class, 'guestVueFeedback'])
         ->name('api.reco.messages');
