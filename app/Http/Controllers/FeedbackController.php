@@ -89,73 +89,73 @@ class FeedbackController extends Controller
     }
 
     // Download one attachment
-    public function filedownload(Request $request, $id, $index)
-    {
-        if (!$this->authorizeApi($request)) {
-            return response()->json([
-                'message' => 'Unauthorized'
-            ], 401);
-        }
+    // public function filedownload(Request $request, $id, $index)
+    // {
+    //     if (!$this->authorizeApi($request)) {
+    //         return response()->json([
+    //             'message' => 'Unauthorized'
+    //         ], 401);
+    //     }
 
-        $feedback = DB::table('feedback')
-            ->where('id', $id)
-            ->first();
+    //     $feedback = DB::table('feedback')
+    //         ->where('id', $id)
+    //         ->first();
 
-        if (!$feedback || empty($feedback->filename)) {
-            return response()->json([
-                'message' => 'Feedback attachment not found'
-            ], 404);
-        }
+    //     if (!$feedback || empty($feedback->filename)) {
+    //         return response()->json([
+    //             'message' => 'Feedback attachment not found'
+    //         ], 404);
+    //     }
 
-        // Separate multiple attachments
-        $files = array_values(array_filter(
-            array_map('trim', explode('|', $feedback->filename))
-        ));
+    //     // Separate multiple attachments
+    //     $files = array_values(array_filter(
+    //         array_map('trim', explode('|', $feedback->filename))
+    //     ));
 
-        if (!isset($files[$index])) {
-            return response()->json([
-                'message' => 'Attachment index not found'
-            ], 404);
-        }
+    //     if (!isset($files[$index])) {
+    //         return response()->json([
+    //             'message' => 'Attachment index not found'
+    //         ], 404);
+    //     }
 
-        $path = $files[$index];
+    //     $path = $files[$index];
 
-        // Normalize attachment path
-        $path = ltrim($path, '/');
+    //     // Normalize attachment path
+    //     $path = ltrim($path, '/');
 
-        // Remove public/storage/ or storage/
-        if (strpos($path, 'public/storage/') === 0) {
-            $path = substr($path, strlen('public/storage/'));
-        } elseif (strpos($path, 'storage/') === 0) {
-            $path = substr($path, strlen('storage/'));
-        }
+    //     // Remove public/storage/ or storage/
+    //     if (strpos($path, 'public/storage/') === 0) {
+    //         $path = substr($path, strlen('public/storage/'));
+    //     } elseif (strpos($path, 'storage/') === 0) {
+    //         $path = substr($path, strlen('storage/'));
+    //     }
 
-        // Allow only RecoChat attachment files
-        if (
-            strpos($path, 'RecoChat/') !== 0 ||
-            strpos($path, '..') !== false ||
-            strpos($path, '\\') !== false
-        ) {
-            return response()->json([
-                'message' => 'Invalid attachment path',
-                'path' => $path
-            ], 400);
-        }
+    //     // Allow only RecoChat attachment files
+    //     if (
+    //         strpos($path, 'RecoChat/') !== 0 ||
+    //         strpos($path, '..') !== false ||
+    //         strpos($path, '\\') !== false
+    //     ) {
+    //         return response()->json([
+    //             'message' => 'Invalid attachment path',
+    //             'path' => $path
+    //         ], 400);
+    //     }
 
-        $disk = Storage::disk('public');
+    //     $disk = Storage::disk('public');
 
-        if (!$disk->exists($path)) {
-            return response()->json([
-                'message' => 'Physical attachment file not found',
-                'path' => $path
-            ], 404);
-        }
+    //     if (!$disk->exists($path)) {
+    //         return response()->json([
+    //             'message' => 'Physical attachment file not found',
+    //             'path' => $path
+    //         ], 404);
+    //     }
 
-        return response()->download(
-            $disk->path($path),
-            basename($path)
-        );
-    }
+    //     return response()->download(
+    //         $disk->path($path),
+    //         basename($path)
+    //     );
+    // }
 
     public function guestVueFeedback(Request $request, $code)
     {
