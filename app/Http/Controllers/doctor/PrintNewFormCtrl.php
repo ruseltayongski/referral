@@ -120,8 +120,9 @@ class PrintNewFormCtrl extends Controller
     public function printNewFormPDF($pdf,$patient_id,$data,$comor_dataArray, $allergies_dataArray, $heredo_dataArray,$patients_name,$form_type){
         
         // DIAGNOSIS
-            // dd($data);
-          if (!empty($data->form['form']->other_diagnoses) || !empty($data->form['form']->other_diagnoses) || !empty($data->form['form']->diagnosis) || !empty($data->icd[0])) {
+            //  dd($data->form['form']);
+        if ($form_type == 'pregnant'){
+           if (!empty($data->other_diagnoses) || !empty($data->other_diagnoses) || !empty($data->diagnosis) || !empty($data->icd[0])){
             $this->titleHeader($pdf, "DIAGNOSIS");
             if (isset($data->icd[0])) {
                 $pdf->SetTextColor(102, 56, 0);
@@ -133,7 +134,6 @@ class PrintNewFormCtrl extends Controller
                 }
                 $pdf->Ln();
             }
-            if ($form_type == 'pregnant'){
                 if (isset($data->notes_diagnoses)) {
                     $pdf->SetTextColor(102, 56, 0);
                     $pdf->SetFont('Arial', 'I', 10);
@@ -148,7 +148,21 @@ class PrintNewFormCtrl extends Controller
                     $pdf->MultiCell(0, 7, self::black($pdf, "Other diagnosis: ") . "\n" . self::staticGreen($pdf, utf8_decode($data->other_diagnoses)), 1, 'L');}
                     $pdf->Ln();
                 }
+            }
             }else if($form_type == 'normal'){
+            if (!empty($data->form['form']->other_diagnoses) || !empty($data->form['form']->other_diagnoses) || !empty($data->form['form']->diagnosis) || !empty($data->icd[0])) {
+                $this->titleHeader($pdf, "DIAGNOSIS");
+                    if (isset($data->icd[0])) {
+                        $pdf->SetTextColor(102, 56, 0);
+                        $pdf->SetFont('Arial', 'I', 10);
+                        foreach ($data->icd as $icd) {
+                            // dd($icd);
+                        if(!empty($icd->code)&&!empty($icd->description)){
+                            $pdf->MultiCell(0, 7, self::black($pdf, "ICD-10: ") . "\n" . self::staticGreen($pdf, utf8_decode($icd->code . " - " . $icd->description)), 1, 'L');}
+                        }
+                        $pdf->Ln();
+                    }   
+
                 if (isset($data->form['form']->diagnosis)) {
                     $pdf->SetTextColor(102, 56, 0);
                     $pdf->SetFont('Arial', 'I', 10);
@@ -163,8 +177,9 @@ class PrintNewFormCtrl extends Controller
                     $pdf->MultiCell(0, 7, self::black($pdf, "Other diagnosis: ") . "\n" . self::staticGreen($pdf, utf8_decode($data->form['form']->other_diagnoses)), 1, 'L');}
                     $pdf->Ln();
                 }
+                } 
             }
-        } 
+
 
         // PAST MEDICAL HISTORY
         if (!empty($data->commordities) || !empty($data->commordities_hyper_year) || !empty($data->commordities_diabetes_year) || !empty($data->commordities_asthma_year) || !empty($data->commordities_cancer)
