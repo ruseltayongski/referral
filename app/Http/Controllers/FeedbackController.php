@@ -67,7 +67,7 @@ class FeedbackController extends Controller
         }
 
         $records = DB::table('feedback')
-            ->select('id', 'filename')
+            ->select('id', 'filename','message','code')
             ->whereNotNull('filename')
             ->where('filename', '<>', '')
             ->orderBy('id')
