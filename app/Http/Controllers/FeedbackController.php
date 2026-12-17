@@ -66,14 +66,13 @@ class FeedbackController extends Controller
             ], 401);
         }
 
-        // $records = DB::table('feedback')
-        //     ->select('id', 'filename','message','code')
-        //     ->whereNotNull('filename')
-        //     ->where('filename', '<>', '')
-        //     ->orderBy('id')
-        //     ->paginate(200);
-
         $code = $request->query('code');
+
+        if (empty($code)) {
+            return response()->json([
+                'message' => 'Feedback code is required'
+            ], 400);
+        }
 
         $feedback = DB::table('feedback')
             ->where('code', $code)
@@ -81,6 +80,12 @@ class FeedbackController extends Controller
             ->where('filename', '<>', '')
             ->orderBy('id', 'asc')
             ->get();
+
+        return response()->json([
+            'code' => $code,
+            'total' => $feedback->count(),
+            'data' => $feedback
+        ]);
     }
 
     // Download one attachment
