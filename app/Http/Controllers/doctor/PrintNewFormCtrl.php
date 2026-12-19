@@ -82,6 +82,7 @@ class PrintNewFormCtrl extends Controller
        
         if ($form_type === 'normal'){ 
         $data = NewFormCtrl::fetchDataNormal($patient_id,$track_id);
+        // dd($track_id, $data->tracking_id);
         self::printNormal($pdf,
         $x, 
         $patient_address, 
