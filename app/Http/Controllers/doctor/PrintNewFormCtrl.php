@@ -504,10 +504,11 @@ class PrintNewFormCtrl extends Controller
         }
         
         // REASON FOR REFERRAL
-        if (!empty($data->reason['reason']) || !empty($data->other_reason_referral)) {
+        // dd($data->form['form']->reason);
+        if (!empty($data->reason['reason']) || !empty($data->form['form']->reason)) {
             $this->titleHeader($pdf, "REASON FOR REFERRAL");
             if(!empty($data->reason['reason'])){$pdf->MultiCell(0, 7, self::black($pdf, "Reason for referral: ") . "\n" . self::staticGreen($pdf, utf8_decode($data->form['form']->reason)), 1, 'L');}
-            else if(!empty($data->other_reason_referral)){$pdf->MultiCell(0, 7, self::black($pdf, "Other reason for referral: ") . "\n" . self::staticGreen($pdf, utf8_decode($data->other_reason_referral)), 1, 'L');}
+            else if(!empty($data->form['form']->reason)){$pdf->MultiCell(0, 7, self::black($pdf, "Other reason for referral: ") . "\n" . self::staticGreen($pdf, utf8_decode($data->form['form']->reason)), 1, 'L');}
         } 
 
         // OBSTETRIC AND GYNECOLOGIC     
