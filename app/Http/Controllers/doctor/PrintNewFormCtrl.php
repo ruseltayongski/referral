@@ -82,6 +82,7 @@ class PrintNewFormCtrl extends Controller
        
         if ($form_type === 'normal'){ 
         $data = NewFormCtrl::fetchDataNormal($patient_id,$track_id);
+        // dd($track_id, $data->tracking_id);
         self::printNormal($pdf,
         $x, 
         $patient_address, 
@@ -503,10 +504,11 @@ class PrintNewFormCtrl extends Controller
         }
         
         // REASON FOR REFERRAL
-        if (!empty($data->reason['reason']) || !empty($data->other_reason_referral)) {
+        // dd($data->form['form']->reason);
+        if (!empty($data->reason['reason']) || !empty($data->form['form']->reason)) {
             $this->titleHeader($pdf, "REASON FOR REFERRAL");
             if(!empty($data->reason['reason'])){$pdf->MultiCell(0, 7, self::black($pdf, "Reason for referral: ") . "\n" . self::staticGreen($pdf, utf8_decode($data->form['form']->reason)), 1, 'L');}
-            else if(!empty($data->other_reason_referral)){$pdf->MultiCell(0, 7, self::black($pdf, "Other reason for referral: ") . "\n" . self::staticGreen($pdf, utf8_decode($data->other_reason_referral)), 1, 'L');}
+            else if(!empty($data->form['form']->reason)){$pdf->MultiCell(0, 7, self::black($pdf, "Other reason for referral: ") . "\n" . self::staticGreen($pdf, utf8_decode($data->form['form']->reason)), 1, 'L');}
         } 
 
         // OBSTETRIC AND GYNECOLOGIC     

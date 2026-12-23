@@ -90,6 +90,15 @@ class NewFormCtrl extends Controller
                 'pregnant_form.*'
             )
             ->where('patients.id', $patient_id)
+            ->where('past_medical_history.tracking_id', $tracking_id)
+            ->where('pediatric_history.tracking_id', $tracking_id)
+            ->where('nutritional_status.tracking_id', $tracking_id)
+            ->where('glasgow_coma_scale.tracking_id', $tracking_id)
+            ->where('review_of_system.tracking_id', $tracking_id)
+            ->where('obstetric_and_gynecologic_history.tracking_id', $tracking_id)
+            ->where('latest_vital_signs.tracking_id', $tracking_id)
+            ->where('personal_and_social_history.tracking_id', $tracking_id)
+            ->where('pertinent_laboratory.tracking_id', $tracking_id)
             ->first();
 
             if ($data) {
@@ -118,7 +127,7 @@ class NewFormCtrl extends Controller
         return $data;
     }
 
-    public static function fetchDataNormal($patient_id,$tracking_id){
+    public static function fetchDataNormal($patient_id,$tracking_id){ 
 
         $data = DB::table('patients')
         ->join('past_medical_history', 'patients.id', '=', 'past_medical_history.patient_id')
@@ -145,6 +154,15 @@ class NewFormCtrl extends Controller
             'patient_form.*'
         )
         ->where('patients.id', $patient_id)
+        ->where('past_medical_history.tracking_id', $tracking_id)
+        ->where('pediatric_history.tracking_id', $tracking_id)
+        ->where('nutritional_status.tracking_id', $tracking_id)
+        ->where('glasgow_coma_scale.tracking_id', $tracking_id)
+        ->where('review_of_system.tracking_id', $tracking_id)
+        ->where('obstetric_and_gynecologic_history.tracking_id', $tracking_id)
+        ->where('latest_vital_signs.tracking_id', $tracking_id)
+        ->where('personal_and_social_history.tracking_id', $tracking_id)
+        ->where('pertinent_laboratory.tracking_id', $tracking_id)
         ->first();
 
     if ($data) {
