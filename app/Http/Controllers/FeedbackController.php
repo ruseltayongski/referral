@@ -75,7 +75,7 @@ class FeedbackController extends Controller
         }
 
         $feedback = DB::table('feedback')
-            ->whereIn('code', $code)
+            ->where('code', $code)
             ->whereNotNull('filename')
             ->where('filename', '<>', '')
             ->orderBy('id', 'asc')
@@ -83,26 +83,6 @@ class FeedbackController extends Controller
 
         return response()->json([
             'code' => $code,
-            'total' => $feedback->count(),
-            'data' => $feedback
-        ]);
-    }
-
-    public function fileindexAll(Request $request)
-    {
-        if (!$this->authorizeApi($request)) {
-            return response()->json([
-                'message' => 'Unauthorized'
-            ], 401);
-        }
-
-        $feedback = DB::table('feedback')
-            ->whereNotNull('filename')
-            ->where('filename', '<>', '')
-            ->orderBy('id', 'asc')
-            ->get();
-
-        return response()->json([
             'total' => $feedback->count(),
             'data' => $feedback
         ]);
