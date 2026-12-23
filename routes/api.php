@@ -45,6 +45,7 @@ Route::get('/reco/activity/{code}', 'TelemedicineApiCtrl@getRecoActivity');
 Route::get('/tracking/{code}/{user_id}', 'FeedbackCtrl@GetTrackingApi');
 // get this endpoint for the reco messages in new referral13
 Route::get('/reco/attachments','FeedbackController@fileindex');
+Route::get('/reco/attachments/all', 'FeedbackController@fileindexAll');
 // Route::get('/reco/attachment/{id}/{index}','FeedbackController@filedownload');
 
 Route::middleware('signed')->group(function () {

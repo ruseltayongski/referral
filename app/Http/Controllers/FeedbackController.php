@@ -88,6 +88,26 @@ class FeedbackController extends Controller
         ]);
     }
 
+    public function fileindexAll(Request $request)
+    {
+        if (!$this->authorizeApi($request)) {
+            return response()->json([
+                'message' => 'Unauthorized'
+            ], 401);
+        }
+
+        $feedback = DB::table('feedback')
+            ->whereNotNull('filename')
+            ->where('filename', '<>', '')
+            ->orderBy('id', 'asc')
+            ->get();
+
+        return response()->json([
+            'total' => $feedback->count(),
+            'data' => $feedback
+        ]);
+    }
+
     // Download one attachment
     // public function filedownload(Request $request, $id, $index)
     // {
